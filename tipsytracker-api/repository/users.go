@@ -10,7 +10,7 @@ import (
 
 func CreateNewUser(ctx context.Context, userSignUpInfo models.SignUpInfo) error {
 	query := `
-		INSERT INTO users (full_name, email, phone, password_hash)
+		INSERT INTO users (full_name, email, phone_number, password_hash)
 		VALUES ($1, $2, $3, $4)
 	`
 
@@ -25,7 +25,7 @@ func CreateNewUser(ctx context.Context, userSignUpInfo models.SignUpInfo) error 
 
 func CheckLogin(ctx context.Context, inputEmail string, inputPassword string) (bool, string, string) {
 	query := `
-		SELECT full_name, email, phone, password_hash FROM users WHERE email=$1
+		SELECT full_name, email, phone_number, password_hash FROM users WHERE email=$1
 	`
 
 	var expectedEmail, expectedPasswordHash, name, phone string

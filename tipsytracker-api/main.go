@@ -23,6 +23,7 @@ func main() {
 	mux := http.NewServeMux()
 	mux.HandleFunc("/api/auth/signup", handlers.HandleSignUp)
 	mux.HandleFunc("/api/auth/login", handlers.HandleLogin)
+	mux.HandleFunc("/api/events/create", handlers.HandleEventCreation)
 
 	log.Fatal(http.ListenAndServe(":8080", mux))
 
