@@ -2,8 +2,9 @@ package main
 
 import (
 	"log"
-
+	"net/http"
 	"tipsytracker-api/db"
+	"tipsytracker-api/handlers"
 
 	"github.com/joho/godotenv"
 )
@@ -18,4 +19,11 @@ func main() {
 	defer db.CloseDB()
 
 	log.Println("🚀 Server started (DB connected)")
+
+	mux := http.NewServeMux()
+	mux.HandleFunc("/api/auth/signup", handlers.HandleSignUp)
+	mux.HandleFunc("/api/auth/login", handlers.HandleLogin)
+
+	log.Fatal(http.ListenAndServe(":8080", mux))
+
 }
